@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h2>Student Registration Form</h2>
+
+    <form id="registrationForm">
+        <h3>Personal Information</h3>
+        <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter name" required>
+        </div>
+        <div class="form-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter email" required>
+        </div>
+        <div class="form-field">
+            <label for="age">Age</label>
+            <input type="number" id="age" name="age" min="1" required>
+        </div>
+        <div class="form-field">
+            <span class="field-label">Gender</span>
+            <div class="options">
+                <label><input type="radio" name="gender" value="Male" required> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+            </div>
+        </div>
+
+        <h3>Academic Information</h3>
+        <div class="form-field">
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+                <option value="">Select Course</option>
+                <option value="BCT">BCT</option>
+                <option value="BCE">BCE</option>
+                <option value="BEX">BEX</option>
+            </select>
+        </div>
+        <div class="form-field">
+            <span class="field-label">Interests</span>
+            <div class="options">
+                <label><input type="checkbox" name="interest" value="Coding"> Coding</label>
+                <label><input type="checkbox" name="interest" value="Sports"> Sports</label>
+                <label><input type="checkbox" name="interest" value="Music"> Music</label>
+            </div>
+        </div>
+        <div class="form-field">
+            <label for="photo">Upload Photo</label>
+            <input type="file" id="photo" name="photo" accept="image/*">
+        </div>
+
+        <div class="text-center">
+            <input type="submit" value="Register">
+            <input type="reset" value="Clear">
+        </div>
+    </form>
+
+    <section id="registeredData" class="registered-data" hidden>
+        <h3>Registered Data</h3>
+        <div id="registeredDataColumn" class="data-column"></div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const registrationForm = document.getElementById("registrationForm");
+        const registeredData = document.getElementById("registeredData");
+        const registeredDataColumn = document.getElementById("registeredDataColumn");
+
+        registrationForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const data = new FormData(registrationForm);
+            const interests = data.getAll("interest");
+            const photo = data.get("photo");
+
+            const column = [
+                ["Name", data.get("name")],
+                ["Email", data.get("email")],
+                ["Age", data.get("age")],
+                ["Gender", data.get("gender")],
+                ["Course", data.get("course")],
+                ["Interests", interests.length ? interests.join(", ") : "None"],
+                ["Photo", photo && photo.name ? photo.name : "No photo selected"]
+            ];
+
+            registeredDataColumn.innerHTML = "";
+
+            column.forEach(([label, value]) => {
+                const item = document.createElement("div");
+                item.className = "data-item";
+
+                const labelElement = document.createElement("strong");
+                const valueElement = document.createElement("span");
+                labelElement.textContent = label;
+                valueElement.textContent = value;
+
+                item.append(labelElement, valueElement);
+                registeredDataColumn.appendChild(item);
+            });
+
+            registeredData.hidden = false;
+        });
+
+        registrationForm.addEventListener("reset", function () {
+            setTimeout(function () {
+                registeredData.hidden = true;
+                registeredDataColumn.innerHTML = "";
+            }, 0);
+        });
+    </script>
+</body>
+
+</html>
