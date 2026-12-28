@@ -1,0 +1,169 @@
+:root {
+    --forest-green: #1f4d38;
+    --cream: #f7f1df;
+    --gold: #d4af37;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--forest-green);
+    background: var(--cream);
+}
+
+.container {
+    max-width: 1180px;
+    padding-inline: 24px;
+}
+
+header, .hero, footer, .popular {
+    background-color: var(--forest-green);
+    color: var(--cream);
+}
+
+.popular {
+    background-color: var(--gold);
+    color: var(--forest-green);
+}
+
+.popular .badge {
+    background-color: var(--forest-green);
+    color: var(--cream);
+}
+
+header {
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.navbar {
+    padding-block: 18px;
+}
+
+.navbar-brand {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+h1 span, footer a {
+    color: var(--gold);
+}
+
+.nav-link {
+    color: var(--cream);
+}
+
+.nav-link:hover,
+.nav-link:focus,
+.navbar-brand {
+    color: var(--gold);
+}
+
+.btn {
+    padding: 12px 21px;
+    border-radius: 30px;
+    font-weight: 600;
+}
+
+.accent, .badge {
+    background: var(--gold);
+    color: var(--forest-green);
+}
+
+.accent:hover, .accent:focus-visible {
+    background: #e8c95a;
+    color: var(--forest-green);
+    box-shadow: 0 0 0 3px #fff3b0;
+}
+
+.hero {
+    padding-block: 72px;
+}
+
+.hero-box {
+    max-width: 760px;
+}
+
+.label {
+    font-size: .78rem;
+    font-weight: bold;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.hero .label {
+    color: var(--gold);
+}
+
+.label::before {
+    content: "";
+    display: inline-block;
+    width: 26px;
+    height: 3px;
+    background: currentColor;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+h1, h2, .speed {
+    font-weight: 750;
+    letter-spacing: -.055em;
+}
+
+h1 {
+    font-size: clamp(2.25rem, 5vw, 4.65rem);
+    line-height: 1.06;
+}
+
+.text {
+    color: var(--cream);
+    max-width: 600px;
+    font-size: 1.15rem;
+    line-height: 1.65;
+    margin: 24px 0 32px;
+}
+
+.section {
+    padding-block: 72px;
+}
+
+h2 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+}
+
+.card {
+    padding: clamp(20px, 2.5vw, 36px);
+    border-radius: 22px;
+    background: #fffdf7;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.badge {
+    font-size: .75rem;
+}
+
+.speed {
+    font-size: 3rem;
+}
+
+.speed small {
+    font-size: 1.35rem;
+    letter-spacing: normal;
+}
+
+details {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(31, 77, 56, 0.18);
+}
+
+summary {
+    font-weight: bold;
+}
+
+details p {
+    margin: 12px 0 0;
+}
